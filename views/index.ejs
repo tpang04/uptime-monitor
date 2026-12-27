@@ -1,0 +1,12 @@
+<%- include("partials/header.ejs") %>
+
+<h1>Websites</h1>
+<ul class="website-list">
+    <% websites.forEach((website) => { %>
+        <li>
+            <a href=<%= website.url %> > <%= website.name %> </a>
+        </li>
+        <% }) %>
+</ul>
+
+<%- include("partials/footer.ejs") %>
