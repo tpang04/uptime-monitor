@@ -1,0 +1,19 @@
+<%- include("partials/header.ejs") %>
+
+<h1>Websites</h1>
+<ul class="website-list">
+    <% websites.forEach((website) => { %>
+        <li>
+            <a href="<%=website.url %>" > <%= website.name %> </a>
+            <p> Status: <%= website.serverStatus %> </p>
+            <% if (website.lastChecked) { %>
+                <p> Last Checked: <%= website.lastChecked.toLocaleString() %> </p>
+                <% } else { %>
+                <p> Not Checked Yet. </p>
+                <% } %>
+
+        </li>
+        <% }) %>
+</ul>
+
+<%- include("partials/footer.ejs") %>
