@@ -11,6 +11,9 @@
                 <% } else { %>
                 <p> Not Checked Yet. </p>
                 <% } %>
+            <form action="/websites/<%= website.id %>/delete" method="POST">
+                <input type="submit" value="Delete" class="btn delete">
+            </form>
 
         </li>
         <% }) %>
