@@ -5,7 +5,7 @@
     <% websites.forEach((website) => { %>
         <li>
             <a href="<%=website.url %>" > <%= website.name %> </a>
-            <p> Status: <%= website.serverStatus %> </p>
+            <p> Status: <span class="status"> <%= website.serverStatus %></span>(<%= website.statusCode %>)</p>
             <% if (website.lastChecked) { %>
                 <p> Last Checked: <%= website.lastChecked.toLocaleString() %> </p>
                 <% } else { %>
@@ -13,6 +13,9 @@
                 <% } %>
             <form action="/websites/<%= website.id %>/delete" method="POST">
                 <input type="submit" value="Delete" class="btn delete">
+            </form>
+            <form action="/websites/<%= website.id %>/check" method="POST">
+                <input type="submit" value="Check now" class="btn check">
             </form>
 
         </li>

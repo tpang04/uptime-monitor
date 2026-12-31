@@ -1,4 +1,5 @@
 import express from "express";
+import axios from "axios";
 
 const app = express();
 const port = 3000;
@@ -12,9 +13,9 @@ let websites = [
     id: 1,
     name: "Google",
     url: "https://www.google.com",
-    serverStatus: "online",
-    statusCode: 200,
-    lastChecked: new Date(),
+    serverStatus: "not checked",
+    statusCode: null,
+    lastChecked: null,
   },
   {
     id: 2,
@@ -68,6 +69,35 @@ app.post("/websites/:id/delete", (req, res) => {
     res.status(404).send("Website not found.");
   } else {
     websites.splice(websiteIndex, 1);
+    res.redirect("/websites");
+  }
+});
+
+async function checkWebsite(website) {
+  try {
+    const response = await axios.get(website.url);
+
+    website.statusCode = response.status;
+    website.lastChecked = new Date();
+    website.serverStatus = "online";
+  } catch (error) {
+    console.log("Failed to make request", error.message);
+    website.lastChecked = new Date();
+    website.serverStatus = "offline";
+
+    if (error.response) {
+      website.statusCode = error.response.status;
+    } else website.statusCode = null;
+  }
+}
+
+app.post("/websites/:id/check", async (req, res) => {
+  const website = websites.find((site) => site.id === parseInt(req.params.id));
+
+  if (website === undefined) {
+    res.status(404).send("Website not found.");
+  } else {
+    await checkWebsite(website);
     res.redirect("/websites");
   }
 });
