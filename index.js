@@ -59,6 +59,19 @@ app.post("/websites/new", (req, res) => {
   res.redirect("/websites");
 });
 
+app.post("/websites/:id/delete", (req, res) => {
+  const websiteIndex = websites.findIndex(
+    (website) => website.id === parseInt(req.params.id),
+  );
+
+  if (websiteIndex === -1) {
+    res.status(404).send("Website not found.");
+  } else {
+    websites.splice(websiteIndex, 1);
+    res.redirect("/websites");
+  }
+});
+
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
