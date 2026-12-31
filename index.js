@@ -27,7 +27,36 @@ let websites = [
 ];
 
 app.get("/", (req, res) => {
+  res.redirect("/websites");
+});
+
+app.get("/websites", (req, res) => {
   res.render("index.ejs", { websites });
+});
+
+app.get("/websites/new", (req, res) => {
+  res.render("addwebsite.ejs");
+});
+
+app.post("/websites/new", (req, res) => {
+  let site = req.body.url;
+  if (!site.startsWith("https://") && !site.startsWith("http://")) {
+    site = "https://" + site;
+  }
+
+  const data = {
+    id: nextWebsiteID,
+    name: req.body.websiteName,
+    url: site,
+    serverStatus: "not checked",
+    statusCode: null,
+    lastChecked: null,
+  };
+
+  websites.push(data);
+  nextWebsiteID++;
+
+  res.redirect("/websites");
 });
 
 app.listen(port, () => {

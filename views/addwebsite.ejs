@@ -1,0 +1,13 @@
+<%- include("partials/header.ejs") %>
+
+<form action="/websites/new" method="POST">
+  <label for="websiteName">Website name</label>
+  <input type="text" id="websiteName" name="websiteName" required />
+
+  <label for="url">URL</label>
+  <input type="text" id="url" name="url" required />
+
+  <button type="submit">Submit</button>
+</form>
+
+<%- include("partials/footer.ejs") %>
