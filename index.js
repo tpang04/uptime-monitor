@@ -27,6 +27,10 @@ let websites = [
 ];
 
 app.get("/", (req, res) => {
+  res.redirect("/websites");
+});
+
+app.get("/websites", (req, res) => {
   res.render("index.ejs", { websites });
 });
 
