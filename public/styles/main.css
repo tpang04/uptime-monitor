@@ -1,0 +1,248 @@
+/* ==========================================================
+   Uptime Monitor styles
+   Save as: public/styles/main.css (header.ejs links to it)
+   ========================================================== */
+
+/* ---------- 1. Colours ----------
+   These are CSS variables: names for values you reuse.
+   Set one here, then use it anywhere with var(--name).
+   Change --accent and every main button and link follows.
+   :root means "the whole page". */
+:root {
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --background: #f5f7fa;
+  --card: #ffffff;
+  --border: #dde3ea;
+  --text: #1f2937;
+  --text-light: #5b6575;
+  --red: #b91c1c;
+}
+
+/* ---------- 2. Whole page ---------- */
+
+/* Browsers normally add padding and borders ON TOP of the width
+   you set. border-box counts them inside it, so an input with
+   width: 100% does not stick out of its card. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif; /* the device's own font */
+  line-height: 1.5;
+}
+
+/* The ">" means "directly inside". This matches the page heading,
+   but not the logo, which is an h1 inside the nav. */
+body > h1 {
+  font-size: 1.75rem; /* 1rem is normally 16px, so this is 28px */
+}
+
+/* Keep the content in a centred column on wide screens.
+   width: "the full screen minus 32px", but max-width stops it at
+   700px. Left and right margins of auto share the leftover space
+   equally, which centres it. */
+body > h1,
+.website-list,
+.website-form {
+  width: calc(100% - 32px);
+  max-width: 700px;
+  margin: 24px auto;
+}
+
+/* ---------- 3. Top bar ---------- */
+.nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+/* display: flex puts the children in a row.
+   space-between pushes them to opposite ends. */
+.flex-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% - 32px);
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 12px 0;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.nav ul {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none; /* removes the bullet points */
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+/* ---------- 4. Website cards ---------- */
+.website-list {
+  padding: 0;
+  list-style: none;
+}
+
+/* Each li is one card. flex-wrap lets items move to a new line
+   when they do not fit. The name and paragraphs take a full line
+   each (see below), so only the two buttons share a line. */
+.website-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.website-list li > a,
+.website-list p {
+  width: 100%;
+  margin: 0;
+}
+
+.website-list li > a {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere; /* breaks very long names on a phone */
+}
+
+.website-list li > a:hover {
+  text-decoration: underline;
+}
+
+.website-list p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+/* ---------- 5. Status badge ----------
+   .status is the shape plus the grey "not checked" colours.
+   .status.online (no space) means "has BOTH classes", so it
+   replaces only the colours when the site is online. */
+.status {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 2px 10px;
+  border-radius: 999px; /* a huge radius gives fully round ends */
+  background: #e5e7eb;
+  color: #4b5563;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize; /* only changes how it looks */
+}
+
+.status.online {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.offline {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---------- 6. Buttons ---------- */
+
+/* What every button shares. "font: inherit" is needed because
+   buttons ignore the page's font by default. */
+.btn,
+.website-form button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The main button: Check now, and Submit on the form */
+.check,
+.website-form button {
+  padding: 10px 18px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.check:hover,
+.website-form button:hover {
+  background: var(--accent-dark);
+}
+
+/* Delete: smaller, and only filled in when you point at it */
+.delete {
+  padding: 6px 12px;
+  background: transparent;
+  border-color: var(--red);
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+.delete:hover {
+  background: var(--red);
+  color: white;
+}
+
+/* An outline for people moving around with the Tab key */
+a:focus-visible,
+.btn:focus-visible,
+.website-form button:focus-visible,
+.website-form input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 7. Add website form ---------- */
+.website-form {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Labels normally sit beside the input. block puts them above. */
+.website-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.website-form input {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid #8a94a3;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* ---------- 8. Phones ----------
+   A media query: these rules only apply when the screen is
+   480px wide or less. The rest already fits, so only the
+   form's button changes, to make it easier to tap. */
+@media (max-width: 480px) {
+  .website-form button {
+    width: 100%;
+  }
+}

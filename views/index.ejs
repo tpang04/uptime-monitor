@@ -5,7 +5,7 @@
     <% websites.forEach((website) => { %>
         <li>
             <a href="<%=website.url %>" > <%= website.name %> </a>
-            <p> Status: <span class="status"> <%= website.serverStatus %></span>(<%= website.statusCode %>)</p>
+            <p> Status: <span class="status <%= website.serverStatus %>"> <%= website.serverStatus %></span>(<%= website.statusCode %>)</p>
             <% if (website.lastChecked) { %>
                 <p> Last Checked: <%= website.lastChecked.toLocaleString() %> </p>
                 <% } else { %>
